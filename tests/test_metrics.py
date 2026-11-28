@@ -70,11 +70,11 @@ class TestMatchMetrics(unittest.TestCase):
     def test_rolling_xg_diff_empty_and_window(self) -> None:
         self.assertEqual(compute_rolling_xg_diff([]), [])
         reports = [
-            evaluate_match(MatchTelemetry(f"M{i}", (0.5 * i,), (0.2,), 100, 10))
+            evaluate_match(MatchTelemetry(f"M{i}", (0.2 * i,), (0.2,), 100, 10))
             for i in range(1, 5)
         ]
         rolling = compute_rolling_xg_diff(reports, window=2)
-        self.assertEqual(rolling, [0.3, 0.55, 1.05, 1.55])
+        self.assertEqual(rolling, [0.0, 0.1, 0.3, 0.5])
         with self.assertRaises(AnalyticsValidationError):
             compute_rolling_xg_diff(reports, window=0)
 
