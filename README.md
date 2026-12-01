@@ -31,3 +31,7 @@ telemetry = MatchTelemetry(
 report = evaluate_match(telemetry)
 print(report.home_xpts, report.ppda)
 ```
+
+## PPDA Interpretation
+Values below `9.0` typically reflect an aggressive high-block press.
+
